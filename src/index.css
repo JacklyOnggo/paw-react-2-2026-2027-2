@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@plugin "daisyui" {
+  themes:
+    winter --default,
+    sunset --prefersdark;
+}
+
+.btn-blue {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-red {
+  background-color: #dc3545;
+  color: #fff;
+}
