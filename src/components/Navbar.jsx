@@ -1,6 +1,7 @@
-import { NavLink } from 'react-router'
-import ThemeSwap from './ThemeSwap'
 import { Bell, Menu, Search } from 'lucide-react'
+import { NavLink } from 'react-router'
+
+import ThemeSwap from './ThemeSwap'
 
 const Navbar = () => {
   return (
@@ -20,6 +21,9 @@ const Navbar = () => {
             <li>
               <NavLink to="/about">About</NavLink>
             </li>
+            <li>
+              <NavLink to="/register">Register</NavLink>
+            </li>
           </ul>
         </div>
       </div>
@@ -28,15 +32,15 @@ const Navbar = () => {
       </div>
       <div className="navbar-end">
         <button className="btn btn-ghost btn-circle">
-          <Search/>
+          <Search />
         </button>
         <button className="btn btn-ghost btn-circle">
           <div className="indicator">
-            <Bell/>
+            <Bell />
             <span className="badge badge-xs badge-primary indicator-item"></span>
           </div>
         </button>
-        <ThemeSwap/>
+        <ThemeSwap />
       </div>
     </div>
   )
