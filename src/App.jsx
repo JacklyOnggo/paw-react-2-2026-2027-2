@@ -11,10 +11,10 @@ const App = () => {
         <Button label="Blue Button" color="blue" />
       </div>
       <div>
-        <Counter/>
+        <Counter />
       </div>
-      <div className='p-5'>
-        <ThemeSwap/>
+      <div className="p-5">
+        <ThemeSwap />
       </div>
     </div>
   )

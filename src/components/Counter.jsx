@@ -13,7 +13,7 @@ function Counter() {
 
   return (
     <div>
-      <div className='text-6xl font-bold'>{angka}</div>
+      <div className="text-6xl font-bold">{angka}</div>
       <button className="btn btn-primary" onClick={handleIncrement}>
         Increment
       </button>
