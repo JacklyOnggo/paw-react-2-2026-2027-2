@@ -1,13 +1,16 @@
 import { Outlet } from 'react-router'
-import ThemeSwap from '../components/ThemeSwap'
+
+import Footer from '../components/Footer'
+import Navbar from '../components/Navbar'
 
 function PublicLayout() {
   return (
-    <div>
-        <h1>HEADER</h1>
-        <ThemeSwap/>
-        <Outlet/>
-        <footer>FOOTER</footer>
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
     </div>
   )
 }

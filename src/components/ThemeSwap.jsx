@@ -12,15 +12,19 @@ const ThemeSwap = () => {
     document.documentElement.dataset.theme = isDark ? 'sunset' : 'winter'
   }, [isDark])
 
-  if(isDark) {
-    return <button className='btn btn-circle' onClick={handleTheme}>
-        <Sun/>
-    </button>
+  if (isDark) {
+    return (
+      <button className="btn btn-circle" onClick={handleTheme}>
+        <Sun />
+      </button>
+    )
   }
 
-  return <button className='btn btn-circle' onClick={handleTheme}>
-        <Moon/>
+  return (
+    <button className="btn btn-circle" onClick={handleTheme}>
+      <Moon />
     </button>
+  )
 }
 
 export default ThemeSwap
