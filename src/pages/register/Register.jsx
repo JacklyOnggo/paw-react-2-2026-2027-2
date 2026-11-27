@@ -14,7 +14,7 @@ const Register = () => {
   } = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      name: '',
+      username: '',
       email: '',
       password: '',
     },
@@ -39,17 +39,17 @@ const Register = () => {
             <div>
               <label className="floating-label group">
                 <span className="group-focus-within:text-primary leading-none">
-                  Nama
+                  Username
                 </span>
                 <input
                   type="text"
                   placeholder="Masukkan nama Anda"
-                  className={`input input-md focus:input-primary ${errors.name ? 'input-error' : ''}`}
-                  {...register('name')}
+                  className={`input input-md focus:input-primary ${errors.username ? 'input-error' : ''}`}
+                  {...register('username')}
                 />
               </label>
               {errors.name && (
-                <p className="text-rose-500">{errors.name.message}</p>
+                <p className="text-rose-500">{errors.username.message}</p>
               )}
             </div>
             <div>
