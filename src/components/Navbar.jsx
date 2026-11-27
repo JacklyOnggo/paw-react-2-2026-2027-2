@@ -30,7 +30,7 @@ const Navbar = () => {
       <div className="navbar-center">
         <a className="btn btn-ghost text-xl">daisyUI</a>
       </div>
-      <div className="navbar-end">
+      <div className="navbar-end flex space-x-5">
         <button className="btn btn-ghost btn-circle">
           <Search />
         </button>

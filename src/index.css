@@ -4,3 +4,9 @@
     winter --default,
     sunset --prefersdark;
 }
+
+@custom-variant dark (&:where([data-theme=sunset], [data-theme=sunset] *));
+
+.input {
+  @apply outline-none;
+}
