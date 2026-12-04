@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import registerSchema from './schemas/register-schema'
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+
+import registerSchema from './schemas/register-schema'
 
 const Register = () => {
   const [isSubmit, setIsSubmit] = useState(false)
@@ -10,7 +11,7 @@ const Register = () => {
     handleSubmit,
     formState: { errors },
   } = useForm({
-    resolver : zodResolver(registerSchema)
+    resolver: zodResolver(registerSchema),
   })
 
   const onSubmit = async (data) => {
@@ -18,7 +19,7 @@ const Register = () => {
 
     console.log(data)
 
-    await new Promise(resolve => setTimeout(resolve, 5000))
+    await new Promise((resolve) => setTimeout(resolve, 5000))
 
     setIsSubmit(false)
   }
@@ -39,11 +40,9 @@ const Register = () => {
                 className="input input-md"
                 {...register('name')}
               />
-              {
-                errors.name && (<p className='text-rose-500'>
-                  {errors.name.message}
-                </p>)
-              }
+              {errors.name && (
+                <p className="text-rose-500">{errors.name.message}</p>
+              )}
             </label>
 
             <label className="floating-label flex flex-col">
@@ -54,11 +53,9 @@ const Register = () => {
                 className="input input-md"
                 {...register('email')}
               />
-              {
-                errors.email && (<p className='text-rose-500'>
-                  {errors.email.message}
-                </p>)
-              }
+              {errors.email && (
+                <p className="text-rose-500">{errors.email.message}</p>
+              )}
             </label>
 
             <label className="floating-label flex flex-col">
@@ -69,23 +66,21 @@ const Register = () => {
                 className="input input-md"
                 {...register('password')}
               />
-              {
-                errors.password && (<p className='text-rose-500'>
-                  {errors.password.message}
-                </p>)
-              }
+              {errors.password && (
+                <p className="text-rose-500">{errors.password.message}</p>
+              )}
             </label>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="btn btn-primary"
               disabled={isSubmit}
             >
-              {
-                isSubmit ? 
-                <span className="loading loading-spinner loading-xs"></span> 
-                : "Buat Akun"
-              }
+              {isSubmit ? (
+                <span className="loading loading-spinner loading-xs"></span>
+              ) : (
+                'Buat Akun'
+              )}
             </button>
             <button type="reset" className="btn btn-outline">
               Reset
