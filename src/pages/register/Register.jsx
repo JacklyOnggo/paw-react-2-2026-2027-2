@@ -1,27 +1,41 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import registerSchema from './schemas/register-schema'
-import { useState } from 'react'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import registerSchema from "./schemas/register-schema";
+import { useState } from "react";
 
 const Register = () => {
-  const [isSubmit, setIsSubmit] = useState(false)
+  const [isSubmit, setIsSubmit] = useState(false);
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm({
-    resolver : zodResolver(registerSchema)
-  })
+    resolver: zodResolver(registerSchema),
+  });
 
   const onSubmit = async (data) => {
-    setIsSubmit(true)
+    setIsSubmit(true);
 
-    console.log(data)
+    try {
+      const response = await http.post("/register", data);
 
-    await new Promise(resolve => setTimeout(resolve, 5000))
+      if (response.status === 201) {
+        console.log(response.data);
+      }
+    } catch (error) {
+      const apiErrors = error.response?.data?.errors;
 
-    setIsSubmit(false)
-  }
+      if (apiErrors) {
+        for (const field in apiErrors) {
+          setError(field, { message: apiErrors[field] });
+        }
+        return;
+      }
+    } finally {
+      setIsSubmit(false);
+    }
+  };
 
   return (
     <div className="flex w-full items-center justify-center">
@@ -37,13 +51,11 @@ const Register = () => {
                 type="text"
                 placeholder="Masukkan nama kamu"
                 className="input input-md"
-                {...register('name')}
+                {...register("name")}
               />
-              {
-                errors.name && (<p className='text-rose-500'>
-                  {errors.name.message}
-                </p>)
-              }
+              {errors.name && (
+                <p className="text-rose-500">{errors.name.message}</p>
+              )}
             </label>
 
             <label className="floating-label flex flex-col">
@@ -52,13 +64,11 @@ const Register = () => {
                 type="email"
                 placeholder="Masukkan email"
                 className="input input-md"
-                {...register('email')}
+                {...register("email")}
               />
-              {
-                errors.email && (<p className='text-rose-500'>
-                  {errors.email.message}
-                </p>)
-              }
+              {errors.email && (
+                <p className="text-rose-500">{errors.email.message}</p>
+              )}
             </label>
 
             <label className="floating-label flex flex-col">
@@ -67,25 +77,23 @@ const Register = () => {
                 type="password"
                 placeholder="Masukkan password"
                 className="input input-md"
-                {...register('password')}
+                {...register("password")}
               />
-              {
-                errors.password && (<p className='text-rose-500'>
-                  {errors.password.message}
-                </p>)
-              }
+              {errors.password && (
+                <p className="text-rose-500">{errors.password.message}</p>
+              )}
             </label>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="btn btn-primary"
               disabled={isSubmit}
             >
-              {
-                isSubmit ? 
-                <span className="loading loading-spinner loading-xs"></span> 
-                : "Buat Akun"
-              }
+              {isSubmit ? (
+                <span className="loading loading-spinner loading-xs"></span>
+              ) : (
+                "Buat Akun"
+              )}
             </button>
             <button type="reset" className="btn btn-outline">
               Reset
@@ -94,7 +102,7 @@ const Register = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Register
+export default Register;
