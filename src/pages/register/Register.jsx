@@ -1,10 +1,15 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import registerSchema from "./schemas/register-schema";
-import { useState } from "react";
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+
+import http from '../../utils/http'
+import registerSchema from './schemas/register-schema'
+import { useNavigate } from 'react-router'
 
 const Register = () => {
-  const [isSubmit, setIsSubmit] = useState(false);
+  const navigate = useNavigate()
+
+  const [isSubmit, setIsSubmit] = useState(false)
   const {
     register,
     handleSubmit,
@@ -12,30 +17,36 @@ const Register = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registerSchema),
-  });
+  })
 
   const onSubmit = async (data) => {
-    setIsSubmit(true);
+    setIsSubmit(true)
 
     try {
-      const response = await http.post("/register", data);
+      const response = await http.post('/register', {
+        name : data.name,
+        email: data.email,
+        password : data.password
+      })
 
-      if (response.status === 201) {
-        console.log(response.data);
+      if(response.status === 201) {
+        navigate('/')
       }
+      
+      console.log(response.data)
     } catch (error) {
-      const apiErrors = error.response?.data?.errors;
+      const apiErrors = error.response?.data?.errors
 
       if (apiErrors) {
         for (const field in apiErrors) {
-          setError(field, { message: apiErrors[field] });
+          setError(field, { message: apiErrors[field] })
         }
-        return;
+        return
       }
     } finally {
-      setIsSubmit(false);
+      setIsSubmit(false)
     }
-  };
+  }
 
   return (
     <div className="flex w-full items-center justify-center">
@@ -51,7 +62,7 @@ const Register = () => {
                 type="text"
                 placeholder="Masukkan nama kamu"
                 className="input input-md"
-                {...register("name")}
+                {...register('name')}
               />
               {errors.name && (
                 <p className="text-rose-500">{errors.name.message}</p>
@@ -64,7 +75,7 @@ const Register = () => {
                 type="email"
                 placeholder="Masukkan email"
                 className="input input-md"
-                {...register("email")}
+                {...register('email')}
               />
               {errors.email && (
                 <p className="text-rose-500">{errors.email.message}</p>
@@ -77,32 +88,34 @@ const Register = () => {
                 type="password"
                 placeholder="Masukkan password"
                 className="input input-md"
-                {...register("password")}
+                {...register('password')}
               />
               {errors.password && (
                 <p className="text-rose-500">{errors.password.message}</p>
               )}
             </label>
 
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={isSubmit}
-            >
-              {isSubmit ? (
-                <span className="loading loading-spinner loading-xs"></span>
-              ) : (
-                "Buat Akun"
-              )}
-            </button>
-            <button type="reset" className="btn btn-outline">
-              Reset
-            </button>
+            <div className="flex space-x-2">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={isSubmit}
+              >
+                {isSubmit ? (
+                  <span className="loading loading-spinner loading-xs"></span>
+                ) : (
+                  'Buat Akun'
+                )}
+              </button>
+              <button type="reset" className="btn btn-outline">
+                Reset
+              </button>
+            </div>
           </form>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Register;
+export default Register
