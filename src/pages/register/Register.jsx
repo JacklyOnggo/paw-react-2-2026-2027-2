@@ -30,9 +30,9 @@ const Register = () => {
       })
 
       if(response.status === 201) {
-        navigate('/')
+        navigate('/login')
       }
-      
+
       console.log(response.data)
     } catch (error) {
       const apiErrors = error.response?.data?.errors
