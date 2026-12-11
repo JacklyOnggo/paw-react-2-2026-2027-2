@@ -1,11 +1,11 @@
 import { createBrowserRouter } from 'react-router'
 
-import PublicLayout from '../layouts/PublicLayout'
 import ProtectedLayout from '../layouts/ProtectedLayout'
+import PublicLayout from '../layouts/PublicLayout'
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     Component: PublicLayout,
     children: [
       {
@@ -38,7 +38,7 @@ const router = createBrowserRouter([
           }
         },
       },
-    ]
+    ],
   },
   {
     path: '/',

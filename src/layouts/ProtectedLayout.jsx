@@ -1,15 +1,15 @@
-import { useEffect } from 'react'
-import { Outlet, useNavigate } from 'react-router'
+import { useEffect } from "react";
+import { Outlet, useNavigate } from "react-router";
 
 function ProtectedLayout() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem("paw2-token")
+    const token = localStorage.getItem("paw2-token");
     if (!token) {
-      navigate('/')
+      navigate("/");
     }
-  }, [navigate])
+  }, [navigate]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -17,7 +17,7 @@ function ProtectedLayout() {
         <Outlet />
       </main>
     </div>
-  )
+  );
 }
 
-export default ProtectedLayout
+export default ProtectedLayout;
