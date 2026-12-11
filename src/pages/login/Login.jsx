@@ -1,15 +1,15 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 
-import http from '../../utils/http'
-import loginSchema from './schemas/login-schema'
+import http from "../../utils/http";
+import loginSchema from "./schemas/login-schema";
 
 const Login = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [isSubmit, setIsSubmit] = useState(false)
+  const [isSubmit, setIsSubmit] = useState(false);
   const {
     register,
     handleSubmit,
@@ -17,35 +17,38 @@ const Login = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(loginSchema),
-  })
+  });
 
   const onSubmit = async (data) => {
-    setIsSubmit(true)
+    setIsSubmit(true);
 
     try {
-      const response = await http.post('/login', {
+      const response = await http.post("/login", {
         email: data.email,
         password: data.password,
-      })
+      });
 
       if (response.status === 200) {
-        navigate('/')
+        localStorage.setItem("paw2-auth", response.data?.data?.access_token);
+        localStorage.setItem("paw2-user", JSON.stringify(response.data?.data?.user));
+
+        navigate("/home");
       }
 
-      console.log(response.data)
+      console.log(response.data);
     } catch (error) {
-      const apiErrors = error.response?.data?.errors
+      const apiErrors = error.response?.data?.errors;
 
       if (apiErrors) {
         for (const field in apiErrors) {
-          setError(field, { message: apiErrors[field] })
+          setError(field, { message: apiErrors[field] });
         }
-        return
+        return;
       }
     } finally {
-      setIsSubmit(false)
+      setIsSubmit(false);
     }
-  }
+  };
 
   return (
     <div className="flex w-full items-center justify-center px-4 py-8">
@@ -71,9 +74,9 @@ const Login = () => {
                   placeholder="nama@email.com"
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   className="input input-md w-full"
-                  {...register('email')}
+                  {...register("email")}
                 />
               </label>
               {errors.email && (
@@ -92,10 +95,10 @@ const Login = () => {
                   autoComplete="current-password"
                   aria-invalid={Boolean(errors.password)}
                   aria-describedby={
-                    errors.password ? 'password-error' : undefined
+                    errors.password ? "password-error" : undefined
                   }
                   className="input input-md w-full"
-                  {...register('password')}
+                  {...register("password")}
                 />
               </label>
               {errors.password && (
@@ -124,7 +127,7 @@ const Login = () => {
                     <span className="sr-only">Memproses…</span>
                   </>
                 ) : (
-                  'Masuk'
+                  "Masuk"
                 )}
               </button>
               <button type="reset" className="btn btn-outline">
@@ -135,7 +138,7 @@ const Login = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;
