@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router'
 
 import http from '../../utils/http'
 import registerSchema from './schemas/register-schema'
-import { useNavigate } from 'react-router'
 
 const Register = () => {
   const navigate = useNavigate()
@@ -24,12 +24,12 @@ const Register = () => {
 
     try {
       const response = await http.post('/register', {
-        name : data.name,
+        name: data.name,
         email: data.email,
-        password : data.password
+        password: data.password,
       })
 
-      if(response.status === 201) {
+      if (response.status === 201) {
         navigate('/login')
       }
 
@@ -49,66 +49,107 @@ const Register = () => {
   }
 
   return (
-    <div className="flex w-full items-center justify-center">
-      <div className="card card-border card-md min-w-md">
+    <div className="flex w-full items-center justify-center px-4 py-8">
+      <div className="card card-border card-md w-full max-w-md">
         <div className="card-body">
-          <h2 className="card-title">Selamat Datang</h2>
-          <p>Silahkan lengkapi form dibawah ini</p>
+          <div className="space-y-1">
+            <h2 className="card-title">Buat Akun Baru</h2>
+            <p className="text-base-content/70">
+              Lengkapi data di bawah ini untuk membuat akun.
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-            <label className="floating-label flex flex-col">
-              <span>Full Name</span>
-              <input
-                type="text"
-                placeholder="Masukkan nama kamu"
-                className="input input-md"
-                {...register('name')}
-              />
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="mt-2 space-y-4"
+            noValidate
+          >
+            <div className="flex flex-col gap-1.5">
+              <label className="floating-label">
+                <span>Nama lengkap</span>
+                <input
+                  type="text"
+                  placeholder="Masukkan nama lengkap"
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
+                  className="input input-md w-full"
+                  {...register('name')}
+                />
+              </label>
               {errors.name && (
-                <p className="text-rose-500">{errors.name.message}</p>
+                <p id="name-error" className="text-error text-sm" role="alert">
+                  {errors.name.message}
+                </p>
               )}
-            </label>
+            </div>
 
-            <label className="floating-label flex flex-col">
-              <span>Email</span>
-              <input
-                type="email"
-                placeholder="Masukkan email"
-                className="input input-md"
-                {...register('email')}
-              />
+            <div className="flex flex-col gap-1.5">
+              <label className="floating-label">
+                <span>Email</span>
+                <input
+                  type="email"
+                  placeholder="nama@email.com"
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  className="input input-md w-full"
+                  {...register('email')}
+                />
+              </label>
               {errors.email && (
-                <p className="text-rose-500">{errors.email.message}</p>
+                <p id="email-error" className="text-error text-sm" role="alert">
+                  {errors.email.message}
+                </p>
               )}
-            </label>
+            </div>
 
-            <label className="floating-label flex flex-col">
-              <span>Password</span>
-              <input
-                type="password"
-                placeholder="Masukkan password"
-                className="input input-md"
-                {...register('password')}
-              />
+            <div className="flex flex-col gap-1.5">
+              <label className="floating-label">
+                <span>Kata sandi</span>
+                <input
+                  type="password"
+                  placeholder="Minimal 8 karakter"
+                  autoComplete="new-password"
+                  aria-invalid={Boolean(errors.password)}
+                  aria-describedby={
+                    errors.password ? 'password-error' : undefined
+                  }
+                  className="input input-md w-full"
+                  {...register('password')}
+                />
+              </label>
               {errors.password && (
-                <p className="text-rose-500">{errors.password.message}</p>
+                <p
+                  id="password-error"
+                  className="text-error text-sm"
+                  role="alert"
+                >
+                  {errors.password.message}
+                </p>
               )}
-            </label>
+            </div>
 
-            <div className="flex space-x-2">
+            <div className="flex gap-2">
               <button
                 type="submit"
                 className="btn btn-primary"
                 disabled={isSubmit}
               >
                 {isSubmit ? (
-                  <span className="loading loading-spinner loading-xs"></span>
+                  <>
+                    <span
+                      className="loading loading-spinner loading-xs"
+                      aria-hidden="true"
+                    ></span>
+                    <span className="sr-only">Memproses…</span>
+                  </>
                 ) : (
                   'Buat Akun'
                 )}
               </button>
               <button type="reset" className="btn btn-outline">
-                Reset
+                Atur ulang
               </button>
             </div>
           </form>
