@@ -29,7 +29,8 @@ const Login = () => {
       })
 
       if (response.status === 200) {
-        navigate('/')
+        localStorage.setItem("paw2-token", response.data.data?.access_token)
+        navigate('/home')
       }
 
       console.log(response.data)
