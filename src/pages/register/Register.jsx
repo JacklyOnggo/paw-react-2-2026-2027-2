@@ -1,15 +1,15 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 
-import http from '../../utils/http'
-import registerSchema from './schemas/register-schema'
+import http from "../../utils/http";
+import registerSchema from "./schemas/register-schema";
 
 const Register = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [isSubmit, setIsSubmit] = useState(false)
+  const [isSubmit, setIsSubmit] = useState(false);
   const {
     register,
     handleSubmit,
@@ -17,36 +17,36 @@ const Register = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registerSchema),
-  })
+  });
 
   const onSubmit = async (data) => {
-    setIsSubmit(true)
+    setIsSubmit(true);
 
     try {
-      const response = await http.post('/register', {
+      const response = await http.post("/register", {
         name: data.name,
         email: data.email,
         password: data.password,
-      })
+      });
 
       if (response.status === 201) {
-        navigate('/login')
+        navigate("/");
       }
 
-      console.log(response.data)
+      console.log(response.data);
     } catch (error) {
-      const apiErrors = error.response?.data?.errors
+      const apiErrors = error.response?.data?.errors;
 
       if (apiErrors) {
         for (const field in apiErrors) {
-          setError(field, { message: apiErrors[field] })
+          setError(field, { message: apiErrors[field] });
         }
-        return
+        return;
       }
     } finally {
-      setIsSubmit(false)
+      setIsSubmit(false);
     }
-  }
+  };
 
   return (
     <div className="flex w-full items-center justify-center px-4 py-8">
@@ -72,9 +72,9 @@ const Register = () => {
                   placeholder="Masukkan nama lengkap"
                   autoComplete="name"
                   aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'name-error' : undefined}
+                  aria-describedby={errors.name ? "name-error" : undefined}
                   className="input input-md w-full"
-                  {...register('name')}
+                  {...register("name")}
                 />
               </label>
               {errors.name && (
@@ -92,9 +92,9 @@ const Register = () => {
                   placeholder="nama@email.com"
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   className="input input-md w-full"
-                  {...register('email')}
+                  {...register("email")}
                 />
               </label>
               {errors.email && (
@@ -113,10 +113,10 @@ const Register = () => {
                   autoComplete="new-password"
                   aria-invalid={Boolean(errors.password)}
                   aria-describedby={
-                    errors.password ? 'password-error' : undefined
+                    errors.password ? "password-error" : undefined
                   }
                   className="input input-md w-full"
-                  {...register('password')}
+                  {...register("password")}
                 />
               </label>
               {errors.password && (
@@ -145,7 +145,7 @@ const Register = () => {
                     <span className="sr-only">Memproses…</span>
                   </>
                 ) : (
-                  'Buat Akun'
+                  "Buat Akun"
                 )}
               </button>
               <button type="reset" className="btn btn-outline">
@@ -156,7 +156,7 @@ const Register = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Register
+export default Register;
